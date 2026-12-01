@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Tienda Clara · Ventas e inventario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio" aria-label="Tienda Clara inicio">
+        <span class="brand-mark">tc</span>
+        <span><strong>tienda clara</strong><small>panel de gestión</small></span>
+      </a>
+      <div class="side-label">MENÚ PRINCIPAL</div>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a class="nav-link active" href="#catalogo"><span>▦</span> Catálogo</a>
+        <a class="nav-link" href="#checkout"><span>🛒</span> Nueva venta</a>
+        <a class="nav-link" href="#pedidos"><span>▤</span> Pedidos</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">✦</span><strong>Todo bajo control</strong><p>Ventas e inventario sincronizados en un solo lugar.</p></div>
+        <div class="user-mini"><div class="avatar">AD</div><div><strong>Administración</strong><small>Cuenta de demostración</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="inicio">
+      <header class="topbar">
+        <div><p class="eyebrow">PANEL DE CONTROL</p><h1>Hola, bienvenido 👋</h1><p class="subheading">Administra tus productos, ventas e inventario.</p></div>
+        <div class="top-actions"><span class="api-indicator"><i></i><span id="api-status">Conectando...</span></span><button class="button button-primary" id="top-new-sale" type="button">＋ Nueva venta</button></div>
+      </header>
+
+      <section class="metrics" aria-label="Resumen de actividad">
+        <article class="metric-card"><div class="metric-icon purple">▦</div><div><span>Productos activos</span><strong id="metric-products">—</strong><small>En el catálogo</small></div></article>
+        <article class="metric-card"><div class="metric-icon green">✓</div><div><span>Unidades disponibles</span><strong id="metric-stock">—</strong><small>Stock actual</small></div></article>
+        <article class="metric-card"><div class="metric-icon orange">▤</div><div><span>Pedidos registrados</span><strong id="metric-orders">—</strong><small>Ventas confirmadas</small></div></article>
+      </section>
+
+      <div class="workspace">
+        <section class="catalog-section panel" id="catalogo">
+          <div class="section-heading">
+            <div><p class="eyebrow">INVENTARIO</p><h2>Catálogo de productos</h2><p class="section-description">Selecciona productos para agregarlos a una nueva venta.</p></div>
+            <button class="button button-secondary" id="toggle-product-form" type="button">＋ Agregar producto</button>
+          </div>
+          <div class="toolbar"><label class="search-box"><span>⌕</span><input id="product-search" type="search" placeholder="Buscar por nombre o SKU..." aria-label="Buscar productos"></label><span class="results-count" id="product-count">0 productos</span></div>
+          <div class="product-grid" id="product-grid" aria-live="polite"><div class="loading-state">Cargando catálogo...</div></div>
+          <form class="new-product-form hidden" id="new-product-form">
+            <div class="form-heading"><div><h3>Nuevo producto</h3><p>Completa los datos para añadirlo al inventario.</p></div><button type="button" class="icon-button" id="close-product-form" aria-label="Cerrar">×</button></div>
+            <div class="form-grid">
+              <label>Nombre<input name="name" required minlength="2" maxlength="100" placeholder="Ej. Base para monitor"></label>
+              <label>SKU / Referencia<input name="sku" required minlength="2" maxlength="40" placeholder="BAS-007"></label>
+              <label>Precio (COP)<input name="price" required type="number" min="0.01" step="0.01" placeholder="95000"></label>
+              <label>Stock inicial<input name="stock" required type="number" min="0" step="1" placeholder="10"></label>
+              <label class="full-field">Descripción<input name="description" maxlength="500" placeholder="Descripción breve del producto"></label>
+            </div>
+            <div class="form-footer"><span id="product-form-message" class="form-message"></span><button class="button button-primary" type="submit">Guardar producto</button></div>
+          </form>
+        </section>
+
+        <aside class="checkout-panel panel" id="checkout">
+          <div class="checkout-title"><div><p class="eyebrow">PUNTO DE VENTA</p><h2>Nueva venta</h2></div><span class="cart-count" id="cart-count">0</span></div>
+          <label class="field-label" for="customer-select">Cliente</label>
+          <select id="customer-select" class="form-control"><option value="">Cargando clientes...</option></select>
+          <div id="customer-badge" class="customer-note">Selecciona un cliente para aplicar sus beneficios.</div>
+          <div class="cart-heading"><strong>Tu carrito</strong><button id="clear-cart" class="text-button" type="button">Vaciar</button></div>
+          <div class="cart-items" id="cart-items"><div class="empty-cart"><span>🛍️</span><strong>Tu carrito está vacío</strong><p>Agrega productos del catálogo para comenzar.</p></div></div>
+          <div class="cart-totals"><div><span>Subtotal estimado</span><strong id="cart-subtotal">$ 0</strong></div><div class="discount-hint"><span>Descuentos automáticos</span><span>Se calculan al confirmar</span></div><div class="total-row"><span>Total estimado</span><strong id="cart-total">$ 0</strong></div></div>
+          <div class="payment-section"><label class="field-label">Método de pago</label>
+            <div class="payment-options">
+              <label class="payment-option selected"><input type="radio" name="payment" value="tarjeta" checked><span class="payment-symbol">▰</span><span><strong>Tarjeta</strong><small>Crédito o débito</small></span></label>
+              <label class="payment-option"><input type="radio" name="payment" value="paypal"><span class="payment-symbol paypal">P</span><span><strong>PayPal</strong><small>Billetera digital</small></span></label>
+              <label class="payment-option"><input type="radio" name="payment" value="transferencia"><span class="payment-symbol">⇄</span><span><strong>Transferencia</strong><small>Bancaria</small></span></label>
+            </div>
+          </div>
+          <button class="button button-primary confirm-button" id="confirm-sale" type="button" disabled>Confirmar venta <span>→</span></button>
+          <p class="secure-note">✓ Pago simulado · No se realizan cobros reales</p>
+          <div id="checkout-message" class="checkout-message" role="status" aria-live="polite"></div>
+        </aside>
+      </div>
+
+      <section class="orders-panel panel" id="pedidos">
+        <div class="section-heading"><div><p class="eyebrow">ACTIVIDAD RECIENTE</p><h2>Últimos pedidos</h2><p class="section-description">Consulta las ventas confirmadas y sus métodos de pago.</p></div><button class="button button-secondary" id="refresh-orders" type="button">↻ Actualizar</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Pago</th><th>Estado</th><th class="align-right">Total</th></tr></thead><tbody id="orders-body"><tr><td colspan="6" class="table-empty">Aún no hay pedidos registrados.</td></tr></tbody></table></div>
+      </section>
+      <footer class="footer">Tienda Clara <span>·</span> Prototipo de gestión de ventas e inventario</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

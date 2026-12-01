@@ -1,0 +1,27 @@
+2026-11-16 11:16:20 | INFORMACIÓN | com.ventas.application.usecase.ConfirmSaleUseCase | Venta iniciada: cliente=C-003, líneas=1, pago=BANK_TRANSFER
+2026-11-16 11:16:20 | INFORMACIÓN | com.ventas.infrastructure.payment.SimulatedGatewayStrategy | Pago APROBADO: método=BANK_TRANSFER, monto=24.50, ref=TRF-ALEJA123
+2026-11-16 11:16:20 | INFORMACIÓN | com.ventas.application.usecase.ConfirmSaleUseCase | VENTA CONFIRMADA: id=V-00001, total=24.50, pago=BANK_TRANSFER, ref=TRF-ALEJA123
+2026-11-16 11:16:57 | INFORMACIÓN | com.ventas.application.usecase.RestockProductUseCase | ENTRADA DE STOCK: producto=P-001, cantidad=2, stock actual=10
+2026-11-16 14:04:03 | INFORMACIÓN | com.ventas.application.usecase.ConfirmSaleUseCase | Venta iniciada: cliente=C-002, líneas=4, pago=CARD
+2026-11-16 14:04:03 | ADVERTENCIA | com.ventas.application.usecase.ConfirmSaleUseCase | Venta RECHAZADA (rollback aplicado): El número de tarjeta no es válido. Revisa que tenga entre 13 y 19 dígitos.
+2026-11-16 14:04:29 | INFORMACIÓN | com.ventas.application.usecase.ConfirmSaleUseCase | Venta iniciada: cliente=C-002, líneas=4, pago=CARD
+2026-11-16 14:04:29 | ADVERTENCIA | com.ventas.application.usecase.ConfirmSaleUseCase | Venta RECHAZADA (rollback aplicado): El número de tarjeta no es válido. Revisa que tenga entre 13 y 19 dígitos.
+2026-11-16 14:04:39 | INFORMACIÓN | com.ventas.application.usecase.ConfirmSaleUseCase | Venta iniciada: cliente=C-002, líneas=4, pago=CARD
+2026-11-16 14:04:39 | ADVERTENCIA | com.ventas.application.usecase.ConfirmSaleUseCase | Venta RECHAZADA (rollback aplicado): El número de tarjeta no es válido. Revisa que tenga entre 13 y 19 dígitos.
+2026-11-16 14:05:17 | INFORMACIÓN | com.ventas.application.usecase.ConfirmSaleUseCase | Venta iniciada: cliente=C-002, líneas=4, pago=CARD
+2026-11-16 14:05:17 | ADVERTENCIA | com.ventas.application.usecase.ConfirmSaleUseCase | Venta RECHAZADA (rollback aplicado): El código de seguridad (CVV) debe tener 3 o 4 dígitos.
+2026-11-16 14:05:33 | INFORMACIÓN | com.ventas.application.usecase.ConfirmSaleUseCase | Venta iniciada: cliente=C-002, líneas=4, pago=CARD
+2026-11-16 14:05:33 | ADVERTENCIA | com.ventas.application.usecase.ConfirmSaleUseCase | Venta RECHAZADA (rollback aplicado): El código de seguridad (CVV) debe tener 3 o 4 dígitos.
+2026-11-16 14:05:50 | INFORMACIÓN | com.ventas.application.usecase.ConfirmSaleUseCase | Venta iniciada: cliente=C-002, líneas=4, pago=CARD
+2026-11-16 14:05:50 | INFORMACIÓN | com.ventas.infrastructure.payment.SimulatedGatewayStrategy | Pago APROBADO: método=CARD, monto=978.32, ref=CARD-21152D8C
+2026-11-16 14:05:50 | INFORMACIÓN | com.ventas.application.usecase.ConfirmSaleUseCase | VENTA CONFIRMADA: id=V-00001, total=978.32, pago=CARD, ref=CARD-21152D8C
+2026-11-16 14:07:05 | INFORMACIÓN | com.ventas.application.usecase.RestockProductUseCase | ENTRADA DE STOCK: producto=P-001, cantidad=10, stock actual=17
+2026-11-16 14:07:13 | INFORMACIÓN | com.ventas.application.usecase.RestockProductUseCase | ENTRADA DE STOCK: producto=P-005, cantidad=2, stock actual=4
+2026-11-16 14:10:42 | INFORMACIÓN | com.ventas.application.usecase.ConfirmSaleUseCase | Venta iniciada: cliente=C-002, líneas=1, pago=PAYPAL
+2026-11-16 14:10:42 | INFORMACIÓN | com.ventas.infrastructure.payment.SimulatedGatewayStrategy | Pago APROBADO: método=PAYPAL, monto=55.11, ref=PAYPAL-5075ECAD
+2026-11-16 14:10:42 | INFORMACIÓN | com.ventas.application.usecase.ConfirmSaleUseCase | VENTA CONFIRMADA: id=V-00002, total=55.11, pago=PAYPAL, ref=PAYPAL-5075ECAD
+2026-11-23 15:31:21 | INFORMACIÓN | com.ventas.application.usecase.ConfirmSaleUseCase | Venta iniciada: cliente=C-003, líneas=4, pago=BANK_TRANSFER
+2026-11-23 15:31:21 | ADVERTENCIA | com.ventas.application.usecase.ConfirmSaleUseCase | Venta RECHAZADA (rollback aplicado): La referencia de la transferencia debe tener entre 6 y 20 letras o números.
+2026-11-23 15:31:35 | INFORMACIÓN | com.ventas.application.usecase.ConfirmSaleUseCase | Venta iniciada: cliente=C-003, líneas=4, pago=BANK_TRANSFER
+2026-11-23 15:31:35 | INFORMACIÓN | com.ventas.infrastructure.payment.SimulatedGatewayStrategy | Pago APROBADO: método=BANK_TRANSFER, monto=1294.27, ref=TRF-ALEJA12
+2026-11-23 15:31:35 | INFORMACIÓN | com.ventas.application.usecase.ConfirmSaleUseCase | VENTA CONFIRMADA: id=V-00001, total=1294.27, pago=BANK_TRANSFER, ref=TRF-ALEJA12
