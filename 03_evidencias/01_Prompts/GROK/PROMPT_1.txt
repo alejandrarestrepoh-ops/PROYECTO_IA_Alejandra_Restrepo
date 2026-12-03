@@ -1,0 +1,16 @@
+Instrucción:
+Estamos construyendo un prototipo para digitalizar las ventas de una tienda y necesitamos desarrollar el código fuente de la lógica principal del backend.
+El contexto de negocio es el siguiente:
+Queremos vender por internet, pero es vital que el inventario se descuente de forma segura y automática cuando alguien confirme una compra para no vender productos que no tenemos.
+Queremos premiar a los clientes que compran en cantidad o que tienen membresía "premium" con descuentos dinámicos, y también hacer promociones combinables en fechas especiales.
+Los clientes deben poder pagar con tarjeta, PayPal o registrando una transferencia bancaria.
+Analiza este contexto, decide la mejor manera de estructurar la solución y entrégala de forma completamente funcional. El nivel de detalle y precisión de estas instrucciones influirá directamente en la exactitud de tu respuesta.
+MÉTODO DE ENTREGA OBLIGATORIO (Paso a Paso):
+Para poder integrar y evaluar tu solución inmediatamente, no me des resúmenes generales ni fragmentos sueltos. Necesito que me guíes en la construcción del proyecto entregando cada archivo necesario (incluyendo la lógica principal y al menos dos pruebas unitarias para validar que los cobros y el inventario funcionen bien).
+Muestra el árbol de directorios del proyecto.
+Para cada archivo, utiliza estrictamente este formato:
+Paso [Número]: [Nombre del componente]
+Crea el archivo: `[ruta/del/archivo.extensión]`
+Copia este código:
+Fragmento de código`[Código fuente COMPLETO y funcional, listo para copiar y pegar]`
+Decisión técnica: `[Explícame brevemente, como si hablaras con el dueño del negocio, por qué estructuraste este código así y cómo soluciona el problema de la tienda]`

@@ -1,0 +1,24 @@
+Instrucción: Actúa como Arquitecto de Software y Desarrollador Senior. Tu misión es desarrollar el código completo (backend y una Interfaz Gráfica de Usuario o frontend) para un prototipo funcional de una aplicación de control de ventas e inventarios. Debes aplicar principios SOLID y Clean Architecture.
+Contexto: Este prototipo es la traducción directa de artefactos de diseño previos (diagramas entidad-relación, casos de uso UML y prototipos de interfaz de usuario). El código generado será sometido a un análisis de complejidad ciclomática, mantenibilidad y detección de code smells.
+Requerimientos Técnicos Críticos:
+
+1. Interfaz Gráfica Amigable (UX): Implementa una capa de presentación intuitiva y fácil de entender para el usuario final. Esto es fundamental para mitigar el riesgo de una mala aceptación del sistema por deficiencias en la experiencia de usuario (UX). Conecta esta interfaz con el backend respetando los límites arquitectónicos.
+2. Inventario Seguro: Implementa lógica transaccional estricta para descontar stock al confirmar una venta. Es obligatorio prevenir condiciones de carrera y evitar a toda costa la lógica incorrecta que permita saldos negativos.
+3. Patrones de Diseño: Implementa el Patrón Strategy para procesar los pagos (Tarjeta, PayPal, Transferencia) y un Motor de Reglas (o Chain of Responsibility) para calcular descuentos acumulables (cantidad, membresía premium, fechas especiales).
+4. Manejo de Errores y Trazabilidad: Incluye el registro (logging) de operaciones críticas y documenta en el código las precondiciones, postcondiciones y el manejo de excepciones de los casos de uso principales.
+
+MÉTODO DE ENTREGA OBLIGATORIO (Paso a Paso):
+No me des resúmenes, fragmentos sueltos, ni omitas partes del código. Debes darme el paso a paso exacto para su implementación en un lenguaje fuertemente tipado (ej. Java).
+Primero, muestra el árbol de directorios del proyecto. Luego, para CADA archivo necesario (entidades, interfaces, casos de uso, componentes de la interfaz gráfica y 2 pruebas unitarias clave), utiliza estrictamente este formato:
+Paso [Número]: [Nombre de la Capa/Componente]
+
+* Crea el archivo: `[ruta/del/archivo.extensión]`
+* Copia este código:
+Fragmento de código
+
+```
+[Código fuente COMPLETO y funcional, listo para copiar y pegar]
+
+```
+
+* Explicación técnica: `[Breve explicación de qué hace este archivo, qué patrón de diseño o regla de negocio implementa, y cómo previene fallos lógicos o mejora la UX]`

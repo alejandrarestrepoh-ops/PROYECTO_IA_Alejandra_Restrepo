@@ -1,0 +1,7 @@
+Actúa como un Desarrollador Full-Stack experto. El código de la API en Python que generaste funciona perfectamente y la documentación en Swagger es correcta. Sin embargo, para cumplir con los requisitos de este proyecto necesito un prototipo funcional terminado con interfaz gráfica de usuario (GUI) para el usuario final, no solo el backend.
+Por favor, genérame el código para un frontend web (HTML, CSS y JavaScript puro) que consuma y se conecte directamente a los endpoints de la API que ya creaste (gestión de inventario, clientes y ventas).
+Requisitos estrictos:
+Crea un archivo `index.html` con un diseño limpio, moderno y responsivo.
+Crea un archivo `script.js` con la lógica para hacer las peticiones `fetch` a tu API (listar productos, crear producto, registrar venta y aplicar descuentos).
+Integra alertas visuales o mensajes en pantalla cuando una venta sea exitosa o si hay falta de stock.
+Explícame exactamente cómo debo estructurar estas nuevas carpetas (ej. carpeta `static` o `templates`) y dame las líneas de código exactas que debo agregar a mi actual archivo `api.py` para que el servidor exponga y renderice esta interfaz gráfica al entrar a `[http://127.0.0.1:8000](http://127.0.0.1:8000)`.
